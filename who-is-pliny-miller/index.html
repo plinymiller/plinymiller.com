@@ -105,16 +105,11 @@
 
   /* Story + photograph */
   .hero {
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "title"
-      "photo"
-      "copy";
+    display: flex;
+    flex-direction: column;
   }
-  .hero-story { display: contents; }
+  .hero-story { display: block; }
   h1 {
-    grid-area: title;
     margin: 0;
     padding: 28px var(--gutter) 16px;
     font-family: "Playfair Display", Georgia, serif;
@@ -130,9 +125,8 @@
     padding-left: 0.4em;
   }
   .hero-copy {
-    grid-area: copy;
-    padding: 24px var(--gutter) 28px;
-    max-width: 40rem;
+    padding: 8px var(--gutter) 28px;
+    max-width: none;
   }
   .statement p {
     margin: 0 0 1em;
@@ -141,7 +135,6 @@
     font-style: normal;
     font-size: clamp(1.125rem, 1.55vw, 1.3125rem);
     line-height: 1.48;
-    max-width: 36em;
   }
   .statement p:last-child { margin-bottom: 0; }
   .cta {
@@ -155,12 +148,10 @@
     color: var(--cream);
     border-bottom: 2px solid var(--red);
     padding-bottom: 4px;
-    max-width: 18em;
   }
   .cta:hover { color: var(--hover); }
 
   .hero-media {
-    grid-area: photo;
     background: var(--ink);
   }
   .hero-photo {
@@ -170,6 +161,7 @@
     display: block;
     width: 100%;
     height: auto;
+    max-height: min(70vh, 720px);
     aspect-ratio: 5 / 4;
     object-fit: cover;
     object-position: 50% 46%;
@@ -180,12 +172,12 @@
   }
   .credit {
     margin: 0;
-    padding: 12px var(--gutter) 4px;
-    max-width: 68ch;
-    text-wrap: pretty;
-    font-size: 0.75rem;
+    padding: 12px var(--gutter) 16px;
+    max-width: none;
+    font-size: 0.9375rem;
+    font-weight: 400;
     letter-spacing: 0.01em;
-    line-height: 1.5;
+    line-height: 1.45;
     color: rgba(245,242,234,0.92);
   }
   .credit a {
@@ -257,45 +249,36 @@
   }
 
   @media (min-width: 900px) {
-    .hero {
-      grid-template-columns: minmax(20rem, 42%) minmax(0, 1fr);
-      grid-template-areas: "story photo";
-      align-items: stretch;
-    }
     .hero-story {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      grid-area: story;
-      padding: 48px var(--gutter);
+      padding: 36px 0 0;
     }
     h1 {
-      padding: 0;
-      margin: 0 0 1.25rem;
+      padding: 0 var(--gutter) 16px;
+      margin: 0;
       font-size: clamp(1.875rem, 3.3vw, 3.25rem);
-      white-space: nowrap;
-    }
-    h1 .title-text {
-      white-space: nowrap;
     }
     .hero-copy {
-      padding: 0;
+      padding: 0 var(--gutter) 32px;
+    }
+  }
+
+  /* One-line sentences on wide screens only, where they fit. */
+  @media (min-width: 1280px) {
+    h1, h1 .title-text { white-space: nowrap; }
+    .statement p {
+      font-size: 0.9375rem;
       max-width: none;
     }
-    .hero-media {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      background: #161616;
+    .sentence { white-space: nowrap; }
+    .cta {
+      white-space: nowrap;
     }
-    .hero-photo img {
-      width: 100%;
-      height: auto;
-      aspect-ratio: 5 / 4;
-      object-fit: cover;
+    .band {
+      flex-wrap: nowrap;
     }
-    .credit {
-      padding: 12px 20px 16px;
+    .band p {
+      max-width: none;
+      white-space: nowrap;
     }
   }
 </style>
@@ -321,8 +304,8 @@
         <h1 id="story-title"><span class="title-text">Who is Pliny Miller?</span></h1>
         <div class="hero-copy">
           <div class="statement">
-            <p>Captain Pliny Miller, born in 1775 during the Revolution, came to Saranac Lake in 1822. In 1827 he built the first dam and sawmill on the river, and the village grew around that work.</p>
-            <p>Pliny Miller Design, a B-Tuff company, is named for him and led by a seventh-generation Adirondacker who works that local way: hard, and as a good neighbor to everyone. From Saranac Lake and Shelburne, Vermont, across Northern New York and New England, web and app design serve that purpose.</p>
+            <p><span class="sentence">Captain Pliny Miller, born in 1775 during the Revolution, came to Saranac Lake in 1822.</span> <span class="sentence">In 1827 he built the first dam and sawmill on the river, and the village grew around that work.</span></p>
+            <p><span class="sentence">Pliny Miller Design, a B-Tuff company, is named for him and led by a seventh-generation Adirondacker who works that local way: hard, and as a good neighbor to everyone.</span> <span class="sentence">From Saranac Lake and Shelburne, Vermont, across Northern New York and New England, web and app design serve that purpose.</span></p>
           </div>
           <a class="cta" href="mailto:brian@b-tuff.co?subject=A%20project%20neighbors%20can%20count%20on">What are you ready to build that your neighbors can count on?</a>
         </div>
@@ -337,7 +320,7 @@
 
     <section class="band" aria-labelledby="offer-title">
       <h2 id="offer-title">Web and app design</h2>
-      <p>Sites and apps for neighbors, shops, and civic work across Northern New York and New England.</p>
+      <p>Sites and apps for neighbors, shops, and civic work across Northern New York and New England</p>
     </section>
   </main>
 
