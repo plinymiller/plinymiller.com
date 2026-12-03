@@ -27,6 +27,7 @@
     --cream: #F5F2EA;
     --red: #E2321B;
     --hover: #FF8C7A;
+    --gutter: clamp(20px, 4vw, 56px);
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -52,31 +53,18 @@
     z-index: 10;
   }
   .skip:focus { left: 12px; top: 12px; }
-  .concept {
-    margin: 0;
-    padding: 8px clamp(20px, 4vw, 56px) 0;
-    font-size: 0.75rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: rgba(245,242,234,0.75);
-    text-align: right;
-    position: relative;
-    z-index: 3;
-    background: var(--ink);
-  }
 
-  /* Header over the photo */
   .site-header {
-    position: absolute;
-    top: 0; left: 0; right: 0;
+    position: relative;
     z-index: 3;
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     gap: 16px 32px;
     flex-wrap: wrap;
-    padding: 18px clamp(20px, 4vw, 56px);
-    background: #0E0E0E;
+    padding: 18px var(--gutter);
+    background: var(--ink);
+    border-bottom: 1px solid rgba(245,242,234,0.14);
   }
   .wordmark {
     font-family: "Playfair Display", Georgia, serif;
@@ -107,132 +95,109 @@
   .site-header nav a:hover,
   .footer-nav a:hover,
   .offices a:hover,
-  .who a:hover { color: var(--hover); }
+  .who a:hover,
+  .credit a:hover { color: var(--hover); }
   a[aria-current="page"] { color: var(--hover); }
   .pricing-btn {
     border: 1px solid var(--red) !important;
     padding: 6px 10px 4px !important;
   }
 
-  /* Hero */
+  /* Story + photograph */
   .hero {
-    position: relative;
-    min-height: 100vh;
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    isolation: isolate;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "title"
+      "photo"
+      "copy";
   }
-  .hero-photo {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    overflow: hidden;
-  }
-  .hero-veil {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background:
-      linear-gradient(90deg,
-        rgba(14,14,14,0.88) 0%,
-        rgba(14,14,14,0.82) 40%,
-        rgba(14,14,14,0.45) 58%,
-        rgba(14,14,14,0.22) 100%),
-      linear-gradient(180deg,
-        rgba(14,14,14,0.72) 0%,
-        rgba(14,14,14,0.28) 24%,
-        rgba(14,14,14,0.22) 60%,
-        rgba(14,14,14,0.75) 100%);
-    pointer-events: none;
-  }
-  .hero-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 58% 42%;
-    filter: sepia(0.18) contrast(1.02) brightness(0.72);
-  }
-  .hero-inner { position: relative; z-index: 2; }
-  .site-header { z-index: 3; }
-  .hero-photo::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(90deg,
-        rgba(14,14,14,0.94) 0%,
-        rgba(14,14,14,0.9) 38%,
-        rgba(14,14,14,0.55) 56%,
-        rgba(14,14,14,0.28) 100%),
-      linear-gradient(180deg,
-        rgba(14,14,14,0.82) 0%,
-        rgba(14,14,14,0.35) 22%,
-        rgba(14,14,14,0.25) 60%,
-        rgba(14,14,14,0.82) 100%);
-  }
-  .hero-inner {
-    padding: 120px clamp(20px, 4vw, 56px) 48px;
-    max-width: 42rem;
-  }
-  .kicker {
-    margin: 0 0 1.1rem;
-    font-size: 0.72rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-  }
-  h1.kicker {
-    margin: 0 0 1.6rem;
+  .hero-story { display: contents; }
+  h1 {
+    grid-area: title;
+    margin: 0;
+    padding: 28px var(--gutter) 16px;
     font-family: "Playfair Display", Georgia, serif;
     font-weight: 900;
-    font-size: clamp(2.6rem, 6vw, 4.75rem);
-    line-height: 1.02;
+    font-size: clamp(2.2rem, 10vw, 3.1rem);
+    line-height: 1.04;
     letter-spacing: -0.02em;
-    text-transform: none;
     color: var(--cream);
+  }
+  h1 .title-text {
+    display: block;
     border-left: 6px solid var(--red);
     padding-left: 0.4em;
   }
+  .hero-copy {
+    grid-area: copy;
+    padding: 24px var(--gutter) 28px;
+    max-width: 40rem;
+  }
   .statement p {
-    margin: 0 0 0.9em;
+    margin: 0 0 1em;
     font-family: "Playfair Display", Georgia, serif;
     font-weight: 500;
     font-style: normal;
-    font-size: clamp(1.15rem, 1.7vw, 1.45rem);
-    line-height: 1.42;
+    font-size: clamp(1.125rem, 1.55vw, 1.3125rem);
+    line-height: 1.48;
+    max-width: 36em;
   }
+  .statement p:last-child { margin-bottom: 0; }
   .cta {
     display: inline-block;
-    margin-top: 0.4rem;
+    margin-top: 1.25rem;
     font-family: "Playfair Display", Georgia, serif;
     font-weight: 800;
     font-style: normal;
-    font-size: clamp(1.55rem, 2.6vw, 2.15rem);
-    line-height: 1.35;
+    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+    line-height: 1.3;
     color: var(--cream);
     border-bottom: 2px solid var(--red);
     padding-bottom: 4px;
     max-width: 18em;
   }
   .cta:hover { color: var(--hover); }
+
+  .hero-media {
+    grid-area: photo;
+    background: var(--ink);
+  }
+  .hero-photo {
+    display: block;
+  }
+  .hero-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+    object-position: 50% 46%;
+  }
+  .hero-photo:hover img,
+  .hero-photo:focus-visible img {
+    filter: contrast(1.04);
+  }
   .credit {
-    margin: 28px 0 0;
+    margin: 0;
+    padding: 12px var(--gutter) 4px;
+    max-width: 68ch;
+    text-wrap: pretty;
     font-size: 0.75rem;
-    letter-spacing: 0.02em;
-    line-height: 1.45;
-    max-width: 36em;
+    letter-spacing: 0.01em;
+    line-height: 1.5;
     color: rgba(245,242,234,0.92);
   }
-  .credit a { border-bottom: 1px solid rgba(226,50,27,0.7); }
+  .credit a {
+    border-bottom: 1px solid rgba(226,50,27,0.85);
+  }
 
-  /* Below-fold band so it still feels like a homepage */
   .band {
-    padding: 36px clamp(20px, 4vw, 56px) 28px;
+    padding: 28px var(--gutter);
     border-top: 1px solid rgba(245,242,234,0.2);
     display: flex;
     justify-content: space-between;
-    gap: 16px 40px;
+    gap: 12px 40px;
     flex-wrap: wrap;
     align-items: baseline;
   }
@@ -240,7 +205,7 @@
     margin: 0;
     font-family: "Playfair Display", Georgia, serif;
     font-weight: 900;
-    font-size: clamp(1.3rem, 2vw, 1.7rem);
+    font-size: clamp(1.25rem, 2vw, 1.6rem);
     letter-spacing: -0.03em;
     text-transform: uppercase;
   }
@@ -248,11 +213,12 @@
     margin: 0;
     max-width: 28em;
     font-size: 1rem;
+    line-height: 1.45;
   }
 
   footer {
     border-top: 1px solid var(--cream);
-    padding: 22px clamp(20px, 4vw, 56px) 28px;
+    padding: 22px var(--gutter) 28px;
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
@@ -265,7 +231,7 @@
     font-weight: 400;
     letter-spacing: 0.01em;
     line-height: 1.45;
-    color: var(--cream, #F5F2EA);
+    color: var(--cream);
   }
   .who a, .offices a {
     border-bottom: 1px solid var(--red);
@@ -277,7 +243,7 @@
     font-weight: 400;
     letter-spacing: 0.01em;
     line-height: 1.45;
-    color: var(--cream, #F5F2EA);
+    color: var(--cream);
   }
   .footer-nav {
     display: flex;
@@ -289,27 +255,44 @@
     line-height: 1.45;
     text-transform: uppercase;
   }
-  .mock-note {
-    flex-basis: 100%;
-    margin: 8px 0 0;
-    font-size: 0.75rem;
-    letter-spacing: 0.04em;
-    color: rgba(245,242,234,0.55);
-  }
 
-  @media (max-width: 800px) {
-    .hero-photo::after {
-      background:
-        linear-gradient(180deg,
-          rgba(14,14,14,0.88) 0%,
-          rgba(14,14,14,0.78) 28%,
-          rgba(14,14,14,0.86) 62%,
-          rgba(14,14,14,0.94) 100%);
+  @media (min-width: 900px) {
+    .hero {
+      grid-template-columns: minmax(20rem, 42%) minmax(0, 1fr);
+      grid-template-areas: "story photo";
+      align-items: stretch;
     }
-    .hero-inner { max-width: none; padding-top: 140px; }
-    .site-header { position: relative; top: 0; padding-bottom: 8px; }
-    .hero { min-height: auto; }
-    .hero-photo { position: absolute; }
+    .hero-story {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      grid-area: story;
+      padding: 48px var(--gutter);
+    }
+    h1 {
+      padding: 0;
+      margin: 0 0 1.25rem;
+      font-size: clamp(2.35rem, 4.6vw, 4.25rem);
+    }
+    .hero-copy {
+      padding: 0;
+      max-width: none;
+    }
+    .hero-media {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #161616;
+    }
+    .hero-photo img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 5 / 4;
+      object-fit: cover;
+    }
+    .credit {
+      padding: 12px 20px 16px;
+    }
   }
 </style>
 </head>
@@ -330,18 +313,21 @@
 
   <main>
     <section class="hero" id="story" aria-labelledby="story-title">
-      <div class="hero-photo">
-        <div class="hero-veil" aria-hidden="true"></div>
-        <img src="assets/images/lake-flower-1909.jpg" alt="Lake Flower in Saranac Lake, seen through birch trees with a wooden gazebo on the shore and the village across the water, photographed around 1909." width="2400" height="1920">
-      </div>
-      <div class="hero-inner">
-        <h1 id="story-title" class="kicker">Who is Pliny Miller?</h1>
-        <div class="statement">
-          <p>Captain Pliny Miller, born in 1775 during the Revolution, came to Saranac Lake in 1822. In 1827 he built the first dam and sawmill on the river, and the village grew around that work.</p>
-          <p>Pliny Miller Design, a B-Tuff company, is named for him and led by a seventh-generation Adirondacker who works that local way: hard, and as a good neighbor to everyone. From Saranac Lake and Shelburne, Vermont, across Northern New York and New England, web and app design serve that purpose.</p>
+      <div class="hero-story">
+        <h1 id="story-title"><span class="title-text">Who is Pliny Miller?</span></h1>
+        <div class="hero-copy">
+          <div class="statement">
+            <p>Captain Pliny Miller, born in 1775 during the Revolution, came to Saranac Lake in 1822. In 1827 he built the first dam and sawmill on the river, and the village grew around that work.</p>
+            <p>Pliny Miller Design, a B-Tuff company, is named for him and led by a seventh-generation Adirondacker who works that local way: hard, and as a good neighbor to everyone. From Saranac Lake and Shelburne, Vermont, across Northern New York and New England, web and app design serve that purpose.</p>
+          </div>
+          <a class="cta" href="mailto:brian@b-tuff.co?subject=A%20project%20neighbors%20can%20count%20on">What are you ready to build that your neighbors can count on?</a>
         </div>
-        <a class="cta" href="mailto:brian@b-tuff.co?subject=A%20project%20neighbors%20can%20count%20on">What are you ready to build that your neighbors can count on?</a>
-        <p class="credit">Photograph: Lake Flower, Saranac Lake, around 1909. Detroit Publishing Co., Library of Congress, LC-DIG-det-4a23211. No known restrictions on publication. Lake Flower is the later name of the mill pond made by Miller's 1827 dam. <a href="https://www.loc.gov/item/2016814846/">Library of Congress source</a>.</p>
+      </div>
+      <div class="hero-media">
+        <a class="hero-photo" href="https://www.loc.gov/item/2016814846/" target="_blank" rel="noopener" aria-label="View the original photograph of Lake Flower, Saranac Lake, around 1909, at the Library of Congress (opens in a new tab)">
+          <img src="assets/images/lake-flower-1909.jpg" alt="Lake Flower in Saranac Lake, seen through birch trees with a wooden gazebo on the shore and the village across the water, photographed around 1909." width="2400" height="1920">
+        </a>
+        <p class="credit">Photo: Lake Flower, Saranac Lake, around 1909. Detroit Publishing Co., Library of Congress, LC-DIG-det-4a23211. No known restrictions on publication. Lake Flower is the later name of the mill pond made by Miller's 1827 dam.&nbsp;(<a href="https://www.loc.gov/item/2016814846/" target="_blank" rel="noopener">source</a>)</p>
       </div>
     </section>
 
@@ -354,7 +340,7 @@
   <footer>
     <div>
       <p class="who">Pliny Miller Design · a B-Tuff Company · <a href="https://b-tuff.co/">B-Tuff.co</a></p>
-      <p class="offices"><a href="https://www.shelburnevt.org/" rel="noopener">Shelburne, VT</a> · Serving Northern New York and New England</p>
+      <p class="offices"><a href="https://www.shelburnevt.org/" target="_blank" rel="noopener">Shelburne, VT</a> · <a href="https://www.saranaclake.com/" target="_blank" rel="noopener">Saranac Lake, NY</a> · Serving Northern New York and New England</p>
     </div>
     <nav class="footer-nav" aria-label="Footer">
       <a href="/">Home</a>
