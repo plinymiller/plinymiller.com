@@ -25,7 +25,8 @@
   :root {
     --ink: #0E0E0E;
     --cream: #F5F2EA;
-    --red: #E2321B;
+    --red: #E4422D;
+    --red-display: #E2321B;
     --hover: #FF8C7A;
     --gutter: clamp(20px, 4vw, 56px);
   }
@@ -82,9 +83,11 @@
   .site-header nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 22px;
-    font-size: 0.78rem;
-    letter-spacing: 0.18em;
+    gap: 6px clamp(16px, 2.4vw, 32px);
+    font-size: clamp(0.9375rem, 1.25vw, 1rem);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    line-height: 1.45;
     text-transform: uppercase;
   }
   .site-header nav a,
@@ -122,7 +125,7 @@
   }
   h1 .title-text {
     display: block;
-    border-left: 6px solid var(--red);
+    border-left: 6px solid var(--red-display);
     padding-left: 0.4em;
   }
   .hero-copy {
@@ -134,7 +137,7 @@
     font-family: Jost, Futura, "Century Gothic", sans-serif;
     font-weight: 400;
     font-style: normal;
-    font-size: clamp(1.125rem, 1.55vw, 1.3125rem);
+    font-size: 1.125rem;
     line-height: 1.48;
   }
   .statement p:last-child { margin-bottom: 0; }
@@ -168,7 +171,7 @@
     color: rgba(245,242,234,0.92);
   }
   .credit a {
-    border-bottom: 1px solid rgba(226,50,27,0.85);
+    border-bottom: 1px solid var(--red);
   }
 
   .band {
@@ -227,7 +230,7 @@
   .footer-nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 24px;
+    gap: 6px clamp(16px, 2.4vw, 32px);
     font-size: clamp(0.9375rem, 1.25vw, 1rem);
     font-weight: 400;
     letter-spacing: 0.02em;
@@ -249,21 +252,13 @@
     }
   }
 
-  /* One-line sentences on wide screens only, where they fit. */
   @media (min-width: 1280px) {
     h1, h1 .title-text { white-space: nowrap; }
     .statement p {
-      font-size: 0.9375rem;
+      font-size: 1rem;
       max-width: none;
     }
-    .sentence { white-space: nowrap; }
-    .band {
-      flex-wrap: nowrap;
-    }
-    .band p {
-      max-width: none;
-      white-space: nowrap;
-    }
+    .band p { max-width: none; }
   }
 </style>
 </head>
@@ -275,6 +270,7 @@
       <a href="/">Home</a>
       <a href="/who-is-pliny-miller/" aria-current="page">Who is Pliny Miller?</a>
       <a href="/portfolio/">Portfolio</a>
+      <a href="/samples/">Samples</a>
       <a href="https://b-tuff.co/">B-Tuff LLC</a>
       <a href="https://891consulting.com/">891 Consulting</a>
       <a href="mailto:brian@b-tuff.co">Contact</a>
@@ -316,6 +312,7 @@
       <a href="/">Home</a>
       <a href="/who-is-pliny-miller/" aria-current="page">Who is Pliny Miller?</a>
       <a href="/portfolio/">Portfolio</a>
+      <a href="/samples/">Samples</a>
       <a href="https://b-tuff.co/">B-Tuff LLC</a>
       <a href="https://891consulting.com/">891 Consulting</a>
       <a href="mailto:brian@b-tuff.co">Contact</a>

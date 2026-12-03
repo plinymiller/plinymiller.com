@@ -23,20 +23,28 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Playfair+Display:ital,wght@0,900;1,400;1,800&display=swap" rel="stylesheet">
 <style>
+  :root {
+    --ink: #0E0E0E;
+    --cream: #F5F2EA;
+    --red: #E4422D; /* 4.70:1 on ink — small text, underlines, labels */
+    --red-display: #E2321B; /* 4.33:1 — large display accents only */
+    --hover: #FF8C7A; /* 8.54:1 */
+  }
   * { box-sizing: border-box; }
   html, body { min-height: 100%; }
-  body { margin: 0; background: #0E0E0E; color: #F5F2EA; font: 16px/1.4 "Jost", Futura, "Century Gothic", sans-serif; -webkit-font-smoothing: antialiased; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; padding: clamp(28px, 6.4vw, 92px) clamp(20px, 5.2vw, 76px) clamp(24px, 4.4vw, 64px); }
-  a { color: #F5F2EA; text-decoration: none; }
-  a:focus-visible { outline: 2px solid #E2321B; outline-offset: 4px; }
-  em { font-style: italic; color: #E2321B; font-weight: 800; }
-  .bar { margin-top: auto; border-top: 1px solid #F5F2EA; padding-top: 22px; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 14px 40px; }
-  .who { margin: 0; font-size: clamp(0.9375rem, 1.25vw, 1rem); font-weight: 400; letter-spacing: 0.01em; line-height: 1.45; color: #F5F2EA; }
-  .who a { color: inherit; text-decoration: none; border-bottom: 1px solid #E2321B; padding-bottom: 1px; }
-  .who a:hover { color: #FF8C7A; }
-  nav { display: flex; flex-wrap: wrap; gap: 6px clamp(20px, 2.8vw, 40px); font-size: clamp(0.9375rem, 1.25vw, 1rem); font-weight: 400; letter-spacing: 0.02em; line-height: 1.45; text-transform: uppercase; }
-  nav a, .back { border-bottom: 1px solid #E2321B; padding: 8px 0 3px; }
-  nav a:hover, .back:hover, .site:hover { color: #FF8C7A; }
-  nav a.pricing-btn { border: 1px solid #E2321B; padding: 8px 12px 6px; }
+  body { margin: 0; background: var(--ink); color: var(--cream); font: 16px/1.4 "Jost", Futura, "Century Gothic", sans-serif; -webkit-font-smoothing: antialiased; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; padding: clamp(28px, 6.4vw, 92px) clamp(20px, 5.2vw, 76px) clamp(24px, 4.4vw, 64px); }
+  a { color: var(--cream); text-decoration: none; }
+  a:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+  em { font-style: italic; color: var(--red-display); font-weight: 800; }
+  .bar { margin-top: auto; border-top: 1px solid var(--cream); padding-top: 22px; padding-bottom: 0; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 14px 40px; }
+  .who { margin: 0; font-size: clamp(0.9375rem, 1.25vw, 1rem); font-weight: 400; letter-spacing: 0.01em; line-height: 1.45; color: var(--cream); }
+  .who a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--red); padding-bottom: 1px; }
+  .who a:hover { color: var(--hover); }
+  nav { display: flex; flex-wrap: wrap; gap: 6px clamp(16px, 2.4vw, 32px); font-size: clamp(0.9375rem, 1.25vw, 1rem); font-weight: 400; letter-spacing: 0.02em; line-height: 1.45; text-transform: uppercase; }
+  nav a { border-bottom: 1px solid var(--red); padding: 8px 0 3px; }
+  nav a:hover { color: var(--hover); }
+  nav a.pricing-btn { border: 1px solid var(--red); padding: 8px 12px 6px; }
+  a[aria-current="page"] { color: var(--hover); }
   h1 .r { position: relative; }
   a.samples-dot {
     position: absolute;
@@ -64,29 +72,65 @@
   .hero { position: relative; }
   h1 { margin: 0 0 0 -0.035em; font-family: "Playfair Display", Georgia, serif; font-weight: 900; font-size: min(20.1vw, 46vh); font-size: min(20.1vw, 46svh); line-height: 0.8; letter-spacing: -0.045em; text-transform: uppercase; white-space: nowrap; }
   h1 .l2 { display: block; margin-left: 0.41em; }
-  .tag { position: absolute; right: 0; top: 0.3em; margin: 0; width: 6.6em; text-align: right; font-family: "Playfair Display", Georgia, serif; font-style: italic; font-size: clamp(1.4rem, 2.64vw, 2.4rem); line-height: 1.12; }
+  .intro { margin: clamp(28px, 4vw, 48px) 0 clamp(28px, 4vw, 56px); max-width: 46rem; }
+  .tag { margin: 0; font-family: "Playfair Display", Georgia, serif; font-style: italic; font-size: clamp(1.5rem, 2.64vw, 2.4rem); line-height: 1.12; }
+  .offer { margin: 12px 0 0; font-size: 1rem; font-weight: 400; letter-spacing: 0.01em; line-height: 1.45; }
+  .intro .pricing-btn {
+    display: inline-block;
+    margin-top: 20px;
+    border: 1px solid var(--red);
+    padding: 8px 12px 6px;
+    font-size: clamp(0.9375rem, 1.25vw, 1rem);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    line-height: 1.45;
+    text-transform: uppercase;
+  }
+  .intro .pricing-btn:hover { color: var(--hover); }
   .credit { display: flex; flex-direction: column; gap: 8px; }
-  .offices { margin: 0; font-size: clamp(0.9375rem, 1.25vw, 1rem); font-weight: 400; letter-spacing: 0.01em; line-height: 1.45; color: #F5F2EA; }
-  .bar { padding-bottom: 0; }
+  .offices { margin: 0; font-size: clamp(0.9375rem, 1.25vw, 1rem); font-weight: 400; letter-spacing: 0.01em; line-height: 1.45; color: var(--cream); }
+  .offices a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--red); padding-bottom: 1px; }
+  .offices a:hover { color: var(--hover); }
   .topnav { display: flex; justify-content: flex-end; margin: -8px 0 8px; }
-  @media (max-width: 900px) { .tag { position: static; margin-top: 40px; width: auto; text-align: left; font-size: clamp(1.5rem, 6vw, 2.2rem); } body { gap: 48px; } }
-.pm-loc{white-space:nowrap}
-.offices a { color: inherit; text-decoration: none; border-bottom: 1px solid #E2321B; padding-bottom: 1px; }
-.offices a:hover { color: #FF8C7A; }
+  .pm-loc{white-space:nowrap}
 </style>
 </head>
 <body>
-<header class="topnav"><nav aria-label="Primary"><a href="who-is-pliny-miller/">Who is Pliny Miller?</a></nav></header>
+<header class="topnav">
+  <nav aria-label="Primary">
+    <a href="/" aria-current="page">Home</a>
+    <a href="/who-is-pliny-miller/">Who is Pliny Miller?</a>
+    <a href="/portfolio/">Portfolio</a>
+    <a href="/samples/">Samples</a>
+    <a href="https://b-tuff.co/">B-Tuff LLC</a>
+    <a href="https://891consulting.com/">891 Consulting</a>
+    <a href="mailto:brian@b-tuff.co">Contact</a>
+    <a class="pricing-btn" href="mailto:brian@b-tuff.co?subject=Pricing%20request">Email for pricing</a>
+  </nav>
+</header>
 <main class="hero">
   <h1 aria-label="Pliny Miller"><span aria-hidden="true">Pl<em>i</em>ny</span><span class="l2" aria-hidden="true">M<em>i</em>lle<span class="r">R<a class="samples-dot" href="samples/" tabindex="-1" aria-hidden="true"></a></span></span></h1>
-  <p class="tag">Web and app design.</p>
+  <div class="intro">
+    <p class="tag">Web and app design.</p>
+    <p class="offer">Sites and apps for neighbors, shops, and civic work across Northern New York and New England</p>
+    <a class="pricing-btn" href="mailto:brian@b-tuff.co?subject=Pricing%20request">Email for pricing</a>
+  </div>
 </main>
 <footer class="bar">
   <div class="credit">
     <p class="who">Pliny Miller Design &middot; a <a href="https://b-tuff.co/">B-Tuff Company</a></p>
     <p class="offices"><a class="pm-loc" href="https://www.shelburnevt.org/" target="_blank" rel="noopener">Shelburne, VT</a> &middot; <a class="pm-loc" href="https://www.saranaclake.com/" target="_blank" rel="noopener">Saranac Lake, NY</a> &middot; Serving Northern New York and New England</p>
   </div>
-  <nav aria-label="Links"><a href="who-is-pliny-miller/">Who is Pliny Miller?</a><a href="portfolio/">Portfolio</a><a href="https://b-tuff.co/">B-Tuff LLC</a><a href="https://891consulting.com/">891 Consulting</a><a href="mailto:brian@b-tuff.co">Contact</a><a class="pricing-btn" href="mailto:brian@b-tuff.co?subject=Pricing%20request">Email for pricing</a></nav>
+  <nav aria-label="Footer">
+    <a href="/" aria-current="page">Home</a>
+    <a href="/who-is-pliny-miller/">Who is Pliny Miller?</a>
+    <a href="/portfolio/">Portfolio</a>
+    <a href="/samples/">Samples</a>
+    <a href="https://b-tuff.co/">B-Tuff LLC</a>
+    <a href="https://891consulting.com/">891 Consulting</a>
+    <a href="mailto:brian@b-tuff.co">Contact</a>
+    <a class="pricing-btn" href="mailto:brian@b-tuff.co?subject=Pricing%20request">Email for pricing</a>
+  </nav>
 </footer>
 </body>
 </html>
