@@ -87,7 +87,7 @@
     line-height: 1;
   }
   .wordmark em {
-    font-style: italic;
+    font-style: normal;
     color: #FF6B54;
     font-weight: 800;
   }
@@ -182,11 +182,23 @@
     letter-spacing: 0.22em;
     text-transform: uppercase;
   }
+  h1.kicker {
+    margin: 0 0 1.6rem;
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 900;
+    font-size: clamp(2.6rem, 6vw, 4.75rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    text-transform: none;
+    color: var(--cream);
+    border-left: 6px solid var(--red);
+    padding-left: 0.4em;
+  }
   .statement p {
     margin: 0 0 0.9em;
     font-family: "Playfair Display", Georgia, serif;
-    font-weight: 400;
-    font-style: italic;
+    font-weight: 500;
+    font-style: normal;
     font-size: clamp(1.15rem, 1.7vw, 1.45rem);
     line-height: 1.42;
   }
@@ -195,7 +207,7 @@
     margin-top: 0.4rem;
     font-family: "Playfair Display", Georgia, serif;
     font-weight: 800;
-    font-style: italic;
+    font-style: normal;
     font-size: clamp(1.55rem, 2.6vw, 2.15rem);
     line-height: 1.35;
     color: var(--cream);
