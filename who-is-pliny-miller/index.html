@@ -78,8 +78,8 @@
     line-height: 1;
   }
   .wordmark em {
-    font-style: normal;
-    color: #FF6B54;
+    font-style: italic;
+    color: var(--red);
     font-weight: 800;
   }
   .site-header nav {
@@ -95,20 +95,30 @@
   .site-header nav a,
   .footer-nav a {
     border-bottom: 1px solid var(--line);
-    padding: 6px 0 2px;
+    padding: 8px 0 3px;
   }
   .site-header nav a:hover,
   .footer-nav a:hover,
   .offices a:hover,
   .who a:hover,
   .credit a:hover { border-bottom-color: var(--line-hover); }
-  .pricing-btn {
-    border: 1px solid var(--line) !important;
-    padding: 6px 10px 4px !important;
+  .site-header nav a.pricing-btn,
+  .footer-nav a.pricing-btn {
+    border: 1px solid var(--line);
+    padding: 8px 12px 6px;
   }
-  .pricing-btn:hover { border-color: var(--line-hover) !important; }
-  a[aria-current="page"] { color: var(--red); border-bottom-color: var(--red); }
-  a[aria-current="page"]:hover { color: var(--red); border-bottom-color: var(--red); }
+  .site-header nav a.pricing-btn:hover,
+  .footer-nav a.pricing-btn:hover { border-color: var(--line-hover); }
+  header nav a[aria-current="page"],
+  footer nav a[aria-current="page"] {
+    color: var(--red);
+    border-bottom-color: var(--red);
+  }
+  header nav a[aria-current="page"]:hover,
+  footer nav a[aria-current="page"]:hover {
+    color: var(--red);
+    border-bottom-color: var(--red);
+  }
 
   /* Story + photograph */
   .hero {
@@ -219,6 +229,7 @@
     line-height: 1.45;
     color: var(--cream);
   }
+  .pm-loc { white-space: nowrap; }
   .who a, .offices a {
     border-bottom: 1px solid var(--line);
     padding-bottom: 1px;
@@ -310,7 +321,7 @@
   <footer>
     <div>
       <p class="who">Pliny Miller Design · a <a href="https://b-tuff.co/">B-Tuff Company</a></p>
-      <p class="offices"><a href="https://www.shelburnevt.org/" target="_blank" rel="noopener">Shelburne, VT</a> · <a href="https://www.saranaclake.com/" target="_blank" rel="noopener">Saranac Lake, NY</a> · Serving Northern New York and New England</p>
+      <p class="offices"><a class="pm-loc" href="https://www.shelburnevt.org/" target="_blank" rel="noopener">Shelburne, VT</a> · <a class="pm-loc" href="https://www.saranaclake.com/" target="_blank" rel="noopener">Saranac Lake, NY</a> · Serving Northern New York and New England</p>
     </div>
     <nav class="footer-nav" aria-label="Footer">
       <a href="/">Home</a>
