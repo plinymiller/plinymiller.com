@@ -28,6 +28,8 @@
     --red: #E4422D;
     --red-display: #E2321B;
     --hover: #FF8C7A;
+    --line: rgba(245, 242, 234, 0.25);
+    --line-hover: #F5F2EA;
     --gutter: clamp(20px, 4vw, 56px);
   }
   * { box-sizing: border-box; }
@@ -41,7 +43,7 @@
   }
   a { color: inherit; text-decoration: none; }
   a:focus-visible, button:focus-visible, summary:focus-visible {
-    outline: 2px solid var(--red);
+    outline: 2px solid var(--line-hover);
     outline-offset: 4px;
   }
   .skip {
@@ -92,19 +94,21 @@
   }
   .site-header nav a,
   .footer-nav a {
-    border-bottom: 1px solid var(--red);
+    border-bottom: 1px solid var(--line);
     padding: 6px 0 2px;
   }
   .site-header nav a:hover,
   .footer-nav a:hover,
   .offices a:hover,
   .who a:hover,
-  .credit a:hover { color: var(--hover); }
-  a[aria-current="page"] { color: var(--hover); }
+  .credit a:hover { border-bottom-color: var(--line-hover); }
   .pricing-btn {
-    border: 1px solid var(--red) !important;
+    border: 1px solid var(--line) !important;
     padding: 6px 10px 4px !important;
   }
+  .pricing-btn:hover { border-color: var(--line-hover) !important; }
+  a[aria-current="page"] { color: var(--red); border-bottom-color: var(--red); }
+  a[aria-current="page"]:hover { color: var(--red); border-bottom-color: var(--red); }
 
   /* Story + photograph */
   .hero {
@@ -171,7 +175,7 @@
     color: rgba(245,242,234,0.92);
   }
   .credit a {
-    border-bottom: 1px solid var(--red);
+    border-bottom: 1px solid var(--line);
   }
 
   .band {
@@ -216,7 +220,7 @@
     color: var(--cream);
   }
   .who a, .offices a {
-    border-bottom: 1px solid var(--red);
+    border-bottom: 1px solid var(--line);
     padding-bottom: 1px;
   }
   .offices {
