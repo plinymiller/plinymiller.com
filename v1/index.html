@@ -64,6 +64,8 @@
   body { margin: 0; background: #000; color: #fff; font: 16px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; overflow: hidden; display: grid; grid-template-rows: 22vh 56vh 22vh; grid-template-rows: 22svh 56svh 22svh; }
   header { display: flex; align-items: center; padding: 0 clamp(20px, 4vw, 48px); }
   h1 { margin: 0; }
+  header a.logo-link { display: inline-block; color: inherit; text-decoration: none; }
+  header a.logo-link:hover, header a.logo-link:focus-visible { text-decoration: none; }
   .logo { display: block; height: clamp(72px, 12vh, 112px); width: auto; }
   .photo { background: #000 url("../pm-sunset-2400.jpg") 30% 78% / cover no-repeat; }
   footer { display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 0 clamp(20px, 4vw, 48px); }
@@ -79,7 +81,7 @@
 </head>
 <body>
 <header>
-  <h1><img class="logo" src="../pm-logo-white.svg" width="586" height="200" alt="Pliny Miller Design"></h1>
+  <h1><a class="logo-link" href="/"><img class="logo" src="../pm-logo-white.svg" width="586" height="200" alt="Pliny Miller Design"></a></h1>
 </header>
 <main class="photo" role="img" aria-label="Sunset glowing through a line of tall pines"></main>
 <footer>
