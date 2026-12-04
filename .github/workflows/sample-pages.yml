@@ -31,16 +31,8 @@ jobs:
             fi
           done
           grep -q 'class="samples-dot" href="samples/"' index.html
-          grep -q 'tabindex="-1"' index.html
-          grep -q 'aria-hidden="true"' index.html
-          if grep -q '>Samples<' index.html; then
-            echo "visible Samples link still on the homepage" >&2
-            exit 1
-          fi
-          if grep -q 'samples/' portfolio/index.html; then
-            echo "samples link still on the portfolio page" >&2
-            exit 1
-          fi
+          grep -q 'href="/samples/"' index.html
+          grep -q 'href="/samples/"' portfolio/index.html
           grep -q 'href="kinville/"' samples/index.html
           grep -q 'href="tuff-sledding/"' samples/index.html
           test ! -e samples/_src
@@ -64,25 +56,37 @@ jobs:
           test ! -e samples/tuff-sledding/README.txt
           test -f .nojekyll
           grep -q 'href="skiology/"' samples/index.html
+          grep -q 'Each one opens behind a sign-in.' samples/index.html
+          if grep -q 'opens directly' samples/index.html; then
+            echo "samples index still describes an open demo" >&2
+            exit 1
+          fi
           mapfile -t skio < <(find samples/skiology -name '*.html' | sort)
           test "${#skio[@]}" -ge 14
           for f in "${skio[@]}"; do
-            if grep -q 'staticryptEncryptedMsgUniqueVariableName' "$f"; then
-              echo "Skiology page is still encrypted: $f" >&2
+            grep -q 'staticryptEncryptedMsgUniqueVariableName' "$f"
+            grep -q '"rememberDurationInDays":30' "$f"
+            grep -q 'id="staticrypt-username"' "$f"
+            grep -q 'id="staticrypt-password"' "$f"
+            grep -q 'Remember me for 30 days' "$f"
+            grep -q 'noindex, nofollow' "$f"
+            if grep -q 'Skiology rentals' "$f"; then
+              echo "plaintext Skiology page found in $f" >&2
+              exit 1
+            fi
+            if grep -q '/samples/skiology/_next/static/chunks/' "$f"; then
+              echo "plaintext Next assets referenced in $f" >&2
               exit 1
             fi
           done
-          grep -q '/samples/skiology/_next/static/chunks/' samples/skiology/index.html
           test -d samples/skiology/_next/static
-          grep -q 'href="niagara/"' samples/index.html
-          test -f samples/niagara/index.html
-          if grep -q 'staticryptEncryptedMsgUniqueVariableName' samples/niagara/index.html; then
-            echo "Niagara page is still encrypted" >&2
+          test ! -e samples/niagara
+          if grep -q 'niagara' samples/index.html; then
+            echo "Niagara is still mentioned on the samples index" >&2
             exit 1
           fi
-          grep -q 'id="workbench"' samples/niagara/index.html
-          grep -q 'proportionalConstant' samples/niagara/index.html
-          test ! -e samples/niagara/styles.css
-          test ! -e samples/niagara/sim.js
-          test ! -e samples/niagara/main.js
-          test ! -e samples/niagara/favicon.svg
+          grep -q 'Disallow: /samples/skiology/' robots.txt
+          if grep -q 'skiology' sitemap.xml; then
+            echo "Skiology URL found in sitemap.xml" >&2
+            exit 1
+          fi
