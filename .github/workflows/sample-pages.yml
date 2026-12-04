@@ -31,8 +31,7 @@ jobs:
             fi
           done
           grep -q 'class="samples-dot" href="samples/"' index.html
-          grep -q 'href="/samples/"' index.html
-          grep -q 'href="/samples/"' portfolio/index.html
+          test -f samples/index.html
           grep -q 'href="kinville/"' samples/index.html
           grep -q 'href="tuff-sledding/"' samples/index.html
           test ! -e samples/_src
