@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiet Pursuit concepts — draft for review</title>
+<meta name="description" content="Draft homepage concepts for Quiet Pursuit, posted for review. Not linked from the rest of this site.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<style>
+  :root {
+    --bg: #f4f5f7;
+    --ink: #16181d;
+    --muted: #4a4f59;
+    --line: #d5d8de;
+    --link: #1a3a8f;
+    --link-hover: #122868;
+    --focus: #1a3a8f;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 1.0625rem/1.55 var(--sans);
+  }
+  a { color: var(--link); text-underline-offset: 0.16em; }
+  a:hover { color: var(--link); text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .skip {
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    z-index: 2;
+    background: var(--ink);
+    color: #fff;
+    padding: 10px 16px;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .skip:focus { top: 12px; }
+  .skip:hover, .skip:focus { color: #fff; }
+  main {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 56px 24px 96px;
+  }
+  .flag {
+    margin: 0 0 16px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--muted);
+  }
+  h1 {
+    margin: 0 0 16px;
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+    font-weight: 650;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+  .lede {
+    margin: 0 0 40px;
+    color: var(--muted);
+    max-width: 36em;
+  }
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+  li {
+    border-bottom: 1px solid var(--line);
+    padding: 20px 0;
+  }
+  li a.name {
+    display: inline-block;
+    font-size: 1.25rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    color: var(--ink);
+    border-bottom: 1px solid transparent;
+  }
+  li a.name:hover,
+  li a.name:focus-visible { color: var(--ink); border-bottom-color: var(--ink); }
+  .line {
+    margin: 6px 0 0;
+    color: var(--ink);
+  }
+  .note {
+    margin: 8px 0 0;
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#concepts">Skip to concepts</a>
+<main>
+  <p class="flag">Draft concepts for review</p>
+  <h1>Quiet Pursuit</h1>
+  <p class="lede">Ten homepage concepts for quietpursuit.io. These pages are drafts, are not linked from the rest of this site, and should not be indexed.</p>
+  <ol id="concepts">
+    <li>
+      <a class="name" href="01-still-water/">Still Water</a>
+      <p class="line">When a matter is sensitive, start with a quiet conversation.</p>
+    </li>
+    <li>
+      <a class="name" href="02-ledger/">Ledger</a>
+      <p class="line">See risk clearly, before it becomes a loss.</p>
+    </li>
+    <li>
+      <a class="name" href="03-night-field/">Night Field</a>
+      <p class="line">What is hidden can be found. What is found can be handled quietly.</p>
+      <p class="note">The fox follows the pointer.</p>
+    </li>
+    <li>
+      <a class="name" href="04-field-notes/">Field Notes</a>
+      <p class="line">We notice what others miss.</p>
+      <p class="note">The fox follows the pointer.</p>
+    </li>
+    <li>
+      <a class="name" href="05-hearth/">Hearth</a>
+      <p class="line">You do not have to sort this out alone.</p>
+    </li>
+    <li>
+      <a class="name" href="06-signal/">Signal</a>
+      <p class="line">Scattered information, one clear picture.</p>
+      <p class="note">The fox follows the pointer.</p>
+    </li>
+    <li>
+      <a class="name" href="07-monograph/">Monograph</a>
+      <p class="line">Discretion, as a private office would keep it.</p>
+    </li>
+    <li>
+      <a class="name" href="08-the-brief/">The Brief</a>
+      <p class="line">The point, in writing, so you can decide.</p>
+    </li>
+    <li>
+      <a class="name" href="09-first-light/">First Light</a>
+      <p class="line">From a private worry to a clear next step.</p>
+    </li>
+    <li>
+      <a class="name" href="10-topography/">Topography</a>
+      <p class="line">Know the ground before you step.</p>
+    </li>
+  </ol>
+</main>
+</body>
+</html>
