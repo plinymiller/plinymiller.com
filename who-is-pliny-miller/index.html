@@ -136,7 +136,6 @@
     padding-left: 0.4em;
   }
   .ll { color: var(--red-display); }
-  a[aria-current="page"] .ll { color: var(--cream); }
   .hero-copy {
     padding: 8px var(--gutter) 28px;
     max-width: none;
@@ -160,10 +159,8 @@
     display: block;
     width: 100%;
     height: auto;
-    max-height: min(70vh, 720px);
-    aspect-ratio: 5 / 4;
-    object-fit: cover;
-    object-position: 50% 46%;
+    max-height: min(55vh, 520px);
+    object-fit: contain;
   }
   .hero-photo:hover img,
   .hero-photo:focus-visible img {
@@ -269,16 +266,60 @@
       max-width: none;
     }
     .band p { max-width: none; }
+    .credit { white-space: nowrap; }
+  }
+
+  /* Fit header through footer on a desktop monitor without scrolling. */
+  @media (min-width: 1100px) and (min-height: 800px) {
+    html, body { height: 100%; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+    main {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .hero {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .hero-media {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .hero-photo {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero-photo img {
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
   }
 </style>
 </head>
 <body>
   <a class="skip" href="#story">Skip to story</a>
   <header class="site-header">
-    <a class="wordmark" href="/" id="top">Pl<em>i</em>ny M<em>i</em><span class="ll">l</span><span class="ll">l</span>er</a>
+    <a class="wordmark" href="/" id="top">Pl<em>i</em>ny M<em>i</em>ller</a>
     <nav aria-label="Primary">
       <a href="/">Home</a>
-      <a href="/who-is-pliny-miller/" aria-current="page">Who is Pliny Mi<span class="ll">l</span><span class="ll">l</span>er?</a>
+      <a href="/who-is-pliny-miller/" aria-current="page">Who is Pliny Miller?</a>
       <a href="/portfolio/">Portfolio</a>
     </nav>
   </header>
@@ -310,12 +351,12 @@
 
   <footer>
     <div>
-      <p class="who">Pliny Mi<span class="ll">l</span><span class="ll">l</span>er Design · a <a href="https://b-tuff.co/">B-Tuff Company</a></p>
+      <p class="who">Pliny Miller Design · a <a href="https://b-tuff.co/">B-Tuff Company</a></p>
       <p class="offices"><a class="pm-loc" href="https://www.shelburnevt.org/" target="_blank" rel="noopener">Shelburne, VT</a> · <a class="pm-loc" href="https://www.saranaclake.com/" target="_blank" rel="noopener">Saranac Lake, NY</a> · Serving Northern New York and New England</p>
     </div>
     <nav class="footer-nav" aria-label="Footer">
       <a href="/">Home</a>
-      <a href="/who-is-pliny-miller/" aria-current="page">Who is Pliny Mi<span class="ll">l</span><span class="ll">l</span>er?</a>
+      <a href="/who-is-pliny-miller/" aria-current="page">Who is Pliny Miller?</a>
       <a href="/portfolio/">Portfolio</a>
       <a href="mailto:brian@b-tuff.co">Contact</a>
     </nav>
