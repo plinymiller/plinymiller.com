@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiet Pursuit · Margin</title>
+<meta name="description" content="Quiet Pursuit provides intelligence and investigation for private and corporate clients.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<style>
+  :root{
+    --bg:#fff; --ink:#0A0A0A; --muted:#3f3f3f; --line:#0A0A0A; --wine:#5C1018; --focus:#0A0A0A;
+    --display:Didot,"Bodoni MT","Bodoni 72","Times New Roman",Times,serif;
+    --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:hidden}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--ink);font:400 1.125rem/1.6 var(--sans)}
+  a{color:var(--ink)}
+  a:hover{color:var(--wine)}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+  .skip{position:absolute;left:20px;top:-80px;z-index:20;background:var(--ink);color:#fff;padding:10px 16px;font-weight:650;text-decoration:none}
+  .skip:focus{top:16px}
+  .skip:hover,.skip:focus{color:#fff}
+  header{display:flex;justify-content:space-between;align-items:baseline;padding:28px 48px 0;max-width:1480px;margin:0 auto}
+  .wordmark{font-family:var(--display);font-weight:400;font-size:1.65rem;letter-spacing:-.02em;text-decoration:none;line-height:1}
+  .wordmark:hover{color:var(--ink);text-decoration:underline}
+  nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 28px}
+  nav a{text-decoration:none;font-size:.95rem}
+  nav a:hover{color:var(--wine);text-decoration:underline}
+  .hero{max-width:1480px;margin:0 auto;min-height:calc(100vh - 80px);padding:8vh 48px 64px;display:grid;grid-template-columns:minmax(0,1fr) 7.5rem;gap:24px;align-items:end;position:relative;overflow:hidden}
+  .q{position:absolute;right:-0.18em;top:-0.28em;font-family:var(--display);font-size:clamp(14rem,38vw,28rem);line-height:.75;color:var(--ink);opacity:1;pointer-events:none;user-select:none;letter-spacing:-.06em}
+  h1{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(3.4rem,7.2vw,7.2rem);line-height:.96;letter-spacing:-.03em;max-width:11ch;position:relative;z-index:1}
+  .lede{margin:36px 0 0;max-width:28ch;font-size:1.0625rem;position:relative;z-index:1}
+  .spine{writing-mode:vertical-rl;transform:rotate(180deg);font-size:.8125rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);justify-self:end;align-self:stretch;padding-bottom:8px;position:relative;z-index:1}
+  .block{max-width:1480px;margin:0 auto;padding:0 48px 0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:24px 64px;border-top:1px solid var(--ink)}
+  .block+ .block{margin-top:0}
+  .end{padding-top:72px;padding-bottom:88px}
+  .label{margin:72px 0 0;font-family:var(--display);font-size:1.5rem;line-height:1.2}
+  .block h2{margin:72px 0 20px;font-family:var(--display);font-weight:400;font-size:clamp(2rem,3.4vw,3.1rem);line-height:1.15;letter-spacing:-.02em;max-width:16ch}
+  .block .intro{margin:0 0 28px;max-width:42ch}
+  .stack p{margin:0 0 20px;max-width:54ch}
+  .stack h3{margin:28px 0 8px;font-size:1.05rem;font-weight:650}
+  .stack h3:first-child{margin-top:0}
+  .off{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:0 20px;padding:24px 0 20px;border-top:1px solid var(--ink)}
+  .off:first-of-type{border-top:0;padding-top:4px}
+  .off b{font-family:var(--display);font-weight:400;font-size:1.75rem;line-height:1;padding-top:2px}
+  .off h3{margin:0 0 6px;font-size:1.1rem}
+  .off p{margin:0;max-width:50ch}
+  .off a{font-size:.95rem}
+  .vals{margin:8px 0 0;font-size:.95rem;color:var(--muted)}
+  .flag{margin:0 0 16px;font-size:.95rem;color:var(--muted)}
+  .priv{margin:0;padding:0;list-style:none}
+  .priv li{padding:12px 0;border-top:1px solid #d0d0d0}
+  .priv strong{font-weight:650}
+  .mail{display:inline-block;margin-top:8px;font-family:var(--display);font-size:clamp(1.8rem,4vw,3.2rem);letter-spacing:-.02em;text-decoration:none;line-height:1.15;overflow-wrap:anywhere;border-bottom:1px solid var(--ink)}
+  .mail:hover{color:var(--wine);border-bottom-color:var(--wine)}
+  .small{margin:16px 0 0;color:var(--muted)}
+  footer{max-width:1480px;margin:0 auto;padding:20px 48px 64px;display:flex;flex-wrap:wrap;gap:8px 28px;border-top:1px solid var(--ink);font-size:.95rem;color:var(--muted)}
+  footer p{margin:0;text-wrap:pretty}
+  .ph{color:var(--ink);box-shadow:inset 0 -1px 0 var(--ink);font-size:.95rem}
+  @media (max-width:860px){
+    header,.hero,.block,footer{padding-left:22px;padding-right:22px}
+    .hero{grid-template-columns:1fr;min-height:0;padding-top:64px;padding-bottom:48px}
+    .spine{writing-mode:horizontal-tb;transform:none;letter-spacing:.08em}
+    .block,.off{grid-template-columns:1fr}
+    .label{margin-top:48px}
+    .block h2{margin-top:16px}
+    .end{padding-top:16px;padding-bottom:56px}
+    h1{font-size:clamp(2.8rem,15vw,4.4rem)}
+    .q{font-size:70vw;top:-.12em}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="wordmark" href="#top">Quiet Pursuit</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#serve">Clients</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#why">Approach</a></li>
+      <li><a href="#privacy">Privacy</a></li>
+      <li><a href="#contact">Write</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div>
+      <div class="q" aria-hidden="true">Q</div>
+      <h1 id="hero-title">A private worry, handled with care.</h1>
+      <p class="lede">We help you see what is true, and decide what to do, without making a noise about it.</p>
+    </div>
+    <p class="spine">Intelligence &amp; Investigation</p>
+  </section>
+
+  <section class="block end" id="serve" aria-labelledby="serve-title">
+    <h2 id="serve-title">Two kinds of client.</h2>
+    <div class="stack">
+      <p class="intro">The standard of care does not change. The work stays between us.</p>
+      <h3>Private clients</h3>
+      <p>Individuals and families come to us with matters that are personal and hard to raise. We help you understand what is happening and resolve it quietly, with you informed at every step.</p>
+      <h3>Corporate clients</h3>
+      <p>Owners, counsel and leadership come to us when a risk is still scattered. We reduce it to a picture you can act on, before it becomes a loss.</p>
+    </div>
+  </section>
+
+  <section class="block end" id="work" aria-labelledby="work-title">
+    <h2 id="work-title">The work itself.</h2>
+    <div>
+      <p class="intro">We start with your question, then apply what will answer it.</p>
+      <div class="off"><b>01</b><div><h3>Intelligence analysis</h3><p>Scattered information becomes one coherent picture, with a conclusion you can use.</p><p><a href="#contact">Enquire about intelligence analysis</a></p></div></div>
+      <div class="off"><b>02</b><div><h3>Investigations</h3><p>We uncover hidden issues and help resolve them, carefully and in confidence.</p><p><a href="#contact">Enquire about investigations</a></p></div></div>
+      <div class="off"><b>03</b><div><h3>Risk and asset protection</h3><p>We help you reduce exposure and safeguard what matters, so decisions rest on a checked view of the risk.</p><p><a href="#contact">Enquire about risk and asset protection</a></p></div></div>
+      <div class="off"><b>04</b><div><h3><span class="ph">[ADDITIONAL SERVICES FROM OWNER]</span></h3><p>Placeholder. Further capabilities will be listed here once the owner confirms them.</p></div></div>
+    </div>
+  </section>
+
+  <section class="block end" id="why" aria-labelledby="why-title">
+    <h2 id="why-title">Why Quiet Pursuit</h2>
+    <div class="stack">
+      <p>The value of the work is a decision-ready answer, not a larger pile of material. Every source is weighed, and every finding is confirmed before it reaches you.</p>
+      <p>We take on a limited number of engagements, so each one gets close attention from start to finish. Your matter is not discussed, listed or used as an example.</p>
+      <p class="vals">Values named for the owner to confirm: adaptability, resourcefulness, perception, protection. <span class="ph">[VALUES TO BE CONFIRMED BY OWNER]</span></p>
+    </div>
+  </section>
+
+  <section class="block end" id="story" aria-labelledby="story-title">
+    <h2 id="story-title">An example, in outline.</h2>
+    <div class="stack">
+      <p class="flag">Illustrative placeholder, not a real case. For the owner to replace.</p>
+      <p>Leadership was receiving accounts of the same issue that did not agree. They needed to know which parts were solid before they acted.</p>
+      <p>We agreed the question with them, assembled the material, and corroborated each point against independent sources. They received a short written assessment: what could be relied on, what could not, and the options that followed. The decision stayed with them.</p>
+    </div>
+  </section>
+
+  <section class="block end" id="privacy" aria-labelledby="privacy-title">
+    <h2 id="privacy-title">How we protect your privacy</h2>
+    <div>
+      <p class="intro">The practices of this website, in full:</p>
+      <ul class="priv">
+        <li><strong>Cookies.</strong> None.</li>
+        <li><strong>Analytics or visitor tracking.</strong> None.</li>
+        <li><strong>Advertising tags or pixels.</strong> None.</li>
+        <li><strong>Fonts, scripts or media from other servers.</strong> None.</li>
+        <li><strong>Forms that send your details elsewhere.</strong> None. Contact is by email only.</li>
+        <li><strong>Server records kept by our web host.</strong> <span class="ph">[HOSTING LOG DETAILS FROM OWNER]</span></li>
+      </ul>
+      <p class="small">We never publish client names, logos or details that could identify an engagement. What you tell us is kept confidential from your first message.</p>
+    </div>
+  </section>
+
+  <section class="block end" id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">A first message is enough.</h2>
+    <div>
+      <p class="intro">Share only what you are comfortable sharing. We will reply to arrange a confidential conversation.</p>
+      <a class="mail" href="mailto:contact@quietpursuit.io">contact@quietpursuit.io</a>
+      <p class="small">There is no form on this site.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>Quiet Pursuit, LLC. Intelligence &amp; Investigation.</p>
+  <p>License <span class="ph">[LICENSE NO.]</span></p>
+  <p>This site sets no cookies, runs no analytics, and loads nothing from other servers.</p>
+</footer>
+</body>
+</html>
