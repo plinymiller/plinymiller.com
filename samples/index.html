@@ -83,15 +83,22 @@
   .go { margin-top: auto; padding-top: 8px; letter-spacing: 0.14em; text-transform: uppercase; border-bottom: 1px solid var(--line); align-self: flex-start; padding-bottom: 3px; }
   .card:hover .go { border-bottom-color: var(--line-hover); }
 </style>
+<link rel="stylesheet" href="/menu.css">
 </head>
 <body>
 <header class="site-header">
   <a class="wordmark" href="/">Pl<em>i</em>ny M<em>i</em>ller</a>
-  <nav aria-label="Primary">
+  <div class="menu">
+    <button type="button" class="menu-toggle" aria-label="Menu" aria-controls="site-menu" aria-expanded="false">
+      <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+    <nav id="site-menu" class="menu-panel" aria-label="Primary" hidden>
     <a href="/">Home</a>
     <a href="/who-is-pliny-miller/">Who is Pliny Miller?</a>
     <a href="/portfolio/">Portfolio</a>
-  </nav>
+    <a href="mailto:admin@b-tuff.co">Contact us</a>
+    </nav>
+  </div>
 </header>
 <main>
   <h1>Sample s<em>i</em>tes</h1>
@@ -128,12 +135,7 @@
     <p class="offices"><a class="pm-loc" href="https://www.shelburnevt.org/" target="_blank" rel="noopener">Shelburne, VT</a> &middot; <a class="pm-loc" href="https://www.saranaclake.com/" target="_blank" rel="noopener">Saranac Lake, NY</a></p>
     <p class="who">Pl<em>i</em>ny M<em>i</em>ller Design &middot; a <a href="https://b-tuff.co/">B-Tuff Company</a></p>
   </div>
-  <nav aria-label="Footer">
-    <a href="/">Home</a>
-    <a href="/who-is-pliny-miller/">Who is Pliny Miller?</a>
-    <a href="/portfolio/">Portfolio</a>
-    <a href="mailto:admin@b-tuff.co">Contact</a>
-  </nav>
 </footer>
+<script src="/menu.js" defer></script>
 </body>
 </html>
