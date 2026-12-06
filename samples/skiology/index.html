@@ -48,6 +48,10 @@ body {
   font-family: Outfit, "Segoe UI", sans-serif;
   font-size: 1.0625rem;
   line-height: 1.5;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
 }
 .banner {
   background: var(--ink);
@@ -72,7 +76,12 @@ body {
 .gate {
   width: min(32rem, calc(100% - 32px));
   margin: 0 auto;
-  padding: max(36px, env(safe-area-inset-top)) 0 48px;
+  padding: max(36px, env(safe-area-inset-top)) 0 0;
+}
+main.gate {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
 }
 .brand {
   display: flex;
@@ -169,7 +178,7 @@ body {
 .enter:hover { background: var(--forest-deep); }
 .gate-error { margin: 12px 0 0; color: var(--cedar); font-weight: 600; }
 .fine { margin: 12px 0 0; font-size: 0.92rem; color: var(--muted); }
-.foot { margin-top: 22px; display: grid; gap: 6px; }
+.foot { margin-top: auto; padding-top: 22px; padding-bottom: 48px; display: grid; gap: 6px; }
 .foot p { margin: 0; }
 .foot a { color: var(--forest); }
 .credit {
