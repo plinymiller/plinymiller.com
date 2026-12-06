@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Playfair+Display:ital,wght@0,900;1,400;1,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,800;1,800&family=Playfair+Display:ital,wght@0,900;1,400;1,800&display=swap" rel="stylesheet">
 <style>
 
   :root {
@@ -42,6 +42,17 @@
   .bar { margin-top: auto; border-top: 1px solid var(--cream); padding-top: 22px; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 14px 40px; }
   .who { margin: 0; font-size: clamp(0.9375rem, 1.25vw, 1rem); font-weight: 400; letter-spacing: 0.01em; line-height: 1.45; color: var(--cream); }
   .who em { font-style: italic; color: var(--red); font-weight: 800; }
+
+  .who a.btuff-company {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28em;
+  }
+  .who .btuff-logo {
+    display: block;
+    height: 0.475em;
+    width: auto;
+  }
   .who a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 1px; }
   .who a:hover { border-bottom-color: var(--line-hover); }
   nav { display: flex; flex-wrap: wrap; gap: 6px clamp(16px, 2.4vw, 32px); font-size: clamp(0.9375rem, 1.25vw, 1rem); font-weight: 400; letter-spacing: 0.02em; line-height: 1.45; text-transform: uppercase; }
@@ -112,7 +123,7 @@
 <footer class="bar">
   <div class="footer-line">
     <p class="offices"><a class="pm-loc" href="https://www.shelburnevt.org/" target="_blank" rel="noopener">Shelburne, VT</a> &middot; <a class="pm-loc" href="https://www.saranaclake.com/" target="_blank" rel="noopener">Saranac Lake, NY</a></p>
-    <p class="who">Pl<em>i</em>ny M<em>i</em>ller Design &middot; a <a href="https://b-tuff.co/">B-Tuff Company</a></p>
+    <p class="who">Pl<em>i</em>ny M<em>i</em>ller Design &middot; a <a class="btuff-company" href="https://b-tuff.co/" aria-label="B-Tuff Company"><img class="btuff-logo" src="/btuff-logo-white.svg" alt="B-Tuff" width="69" height="8"> company</a></p>
   </div>
 </footer>
 <script src="/menu.js" defer></script>

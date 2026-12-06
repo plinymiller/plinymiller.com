@@ -235,6 +235,17 @@
     flex: 1 1 100%;
   }
   .who em { font-style: italic; color: var(--red); font-weight: 800; }
+
+  .who a.btuff-company {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28em;
+  }
+  .who .btuff-logo {
+    display: block;
+    height: 0.475em;
+    width: auto;
+  }
   .offices {
     margin: 0;
     font-size: clamp(0.9375rem, 1.25vw, 1rem);
@@ -366,7 +377,7 @@
   <footer>
     <div class="footer-line">
       <p class="offices"><a class="pm-loc" href="https://www.shelburnevt.org/" target="_blank" rel="noopener">Shelburne, VT</a> · <a class="pm-loc" href="https://www.saranaclake.com/" target="_blank" rel="noopener">Saranac Lake, NY</a></p>
-      <p class="who">Pl<em>i</em>ny M<em>i</em>ller Design · a <a href="https://b-tuff.co/">B-Tuff Company</a></p>
+      <p class="who">Pl<em>i</em>ny M<em>i</em>ller Design · a <a class="btuff-company" href="https://b-tuff.co/" aria-label="B-Tuff Company"><img class="btuff-logo" src="/btuff-logo-white.svg" alt="B-Tuff" width="69" height="8"> company</a></p>
     </div>
   </footer>
 <script src="/menu.js" defer></script>
