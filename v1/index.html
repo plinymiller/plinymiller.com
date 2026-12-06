@@ -72,6 +72,14 @@
   .line { margin: 0; font-size: clamp(1.05rem, 2.2vw, 1.5rem); font-weight: 600; letter-spacing: -0.01em; }
   .small { margin: 0; font-size: clamp(0.9375rem, 1.25vw, 1rem); font-weight: 400; letter-spacing: 0.01em; line-height: 1.45; color: #d6d6da; display: flex; flex-wrap: wrap; gap: 2px 1.4em; align-items: baseline; }
   .offices { font-size: clamp(0.9375rem, 1.25vw, 1rem); font-weight: 400; letter-spacing: 0.01em; line-height: 1.45; color: #d6d6da; }
+  .footer-line { margin: 0; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 40px; font-size: clamp(0.9375rem, 1.25vw, 1rem); font-weight: 400; letter-spacing: 0.01em; line-height: 1.45; color: #d6d6da; }
+  .footer-line .who { margin: 0; }
+  .footer-line a { color: #d6d6da; text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, 0.35); padding: 6px 0 1px; }
+  .footer-line a:hover { color: #fff; border-color: #fff; }
+  .who em { font-style: italic; color: #E4422D; font-weight: 800; }
+  @media (max-width: 720px) {
+    .footer-line { flex-direction: column; align-items: flex-start; }
+  }
   .small a { color: #d6d6da; text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, 0.35); padding: 6px 0 1px; }
   .small a:hover { color: #fff; border-color: #fff; }
   .small a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
@@ -87,8 +95,8 @@
 <footer>
   <p class="line">Web and app design.</p>
   <p class="small"><span>Recent work</span><a href="https://saranaclakeredskins.com/">Saranac Lake Redskins</a><a href="https://prep4me.app/">Prep4Me</a></p>
-  <p class="small"><span>a <a href="https://b-tuff.co/">B-Tuff Company</a></span><a href="mailto:admin@b-tuff.co">Contact</a></p>
-  <p class="small offices"><a class="pm-loc" href="https://www.shelburnevt.org/" target="_blank" rel="noopener">Shelburne, VT</a> &middot; <a class="pm-loc" href="https://www.saranaclake.com/" target="_blank" rel="noopener">Saranac Lake, NY</a> &middot; Serving Northern New York and New England</p>
+  <p class="small"><a href="mailto:admin@b-tuff.co">Contact</a></p>
+  <p class="footer-line"><span class="offices"><a class="pm-loc" href="https://www.shelburnevt.org/" target="_blank" rel="noopener">Shelburne, VT</a> &middot; <a class="pm-loc" href="https://www.saranaclake.com/" target="_blank" rel="noopener">Saranac Lake, NY</a></span><span class="who">Pl<em>i</em>ny M<em>i</em>ller Design &middot; a <a href="https://b-tuff.co/">B-Tuff Company</a></span></p>
 </footer>
 </body>
 </html>

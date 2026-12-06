@@ -226,13 +226,25 @@
     border-bottom: 1px solid var(--line);
     padding-bottom: 1px;
   }
+  .footer-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px 40px;
+    flex: 1 1 100%;
+  }
+  .who em { font-style: italic; color: var(--red); font-weight: 800; }
   .offices {
-    margin: 8px 0 0;
+    margin: 0;
     font-size: clamp(0.9375rem, 1.25vw, 1rem);
     font-weight: 400;
     letter-spacing: 0.01em;
     line-height: 1.45;
     color: var(--cream);
+  }
+  @media (max-width: 720px) {
+    .footer-line { flex-direction: column; align-items: flex-start; }
   }
   .footer-nav {
     display: flex;
@@ -331,7 +343,7 @@
         <div class="hero-copy">
           <div class="statement">
             <p><span class="sentence">Captain Pliny Mi<span class="ll">l</span><span class="ll">l</span>er, born in 1775 during the Revolution, came to Saranac Lake in 1822.</span> <span class="sentence">In 1827 he built the first dam and sawmill on the river, and the village grew around that work.</span></p>
-            <p><span class="sentence">Pliny Mi<span class="ll">l</span><span class="ll">l</span>er Design, a B-Tuff company, is named for him and led by a seventh-generation Adirondacker who works that local way: hard, and as a good neighbor to everyone.</span> <span class="sentence">From Saranac Lake and Shelburne, Vermont, across Northern New York and New England, web and app design serve that purpose.</span></p>
+            <p><span class="sentence">Pliny Mi<span class="ll">l</span><span class="ll">l</span>er Design, a B-Tuff company, is named for him and led by a seventh-generation Adirondacker who works that local way: hard, and as a good neighbor to everyone.</span> <span class="sentence">From Saranac Lake and Shelburne, Vermont, web and app design serve that purpose.</span></p>
           </div>
         </div>
       </div>
@@ -345,14 +357,14 @@
 
     <section class="band" aria-labelledby="offer-title">
       <h2 id="offer-title">Web and app design</h2>
-      <p>Sites and apps for neighbors, shops, and civic work across Northern New York and New England</p>
+      <p>Sites and apps for neighbors, shops, and civic work</p>
     </section>
   </main>
 
   <footer>
-    <div>
-      <p class="who">Pliny Miller Design · a <a href="https://b-tuff.co/">B-Tuff Company</a></p>
-      <p class="offices"><a class="pm-loc" href="https://www.shelburnevt.org/" target="_blank" rel="noopener">Shelburne, VT</a> · <a class="pm-loc" href="https://www.saranaclake.com/" target="_blank" rel="noopener">Saranac Lake, NY</a> · Serving Northern New York and New England</p>
+    <div class="footer-line">
+      <p class="offices"><a class="pm-loc" href="https://www.shelburnevt.org/" target="_blank" rel="noopener">Shelburne, VT</a> · <a class="pm-loc" href="https://www.saranaclake.com/" target="_blank" rel="noopener">Saranac Lake, NY</a></p>
+      <p class="who">Pl<em>i</em>ny M<em>i</em>ller Design · a <a href="https://b-tuff.co/">B-Tuff Company</a></p>
     </div>
     <nav class="footer-nav" aria-label="Footer">
       <a href="/">Home</a>
