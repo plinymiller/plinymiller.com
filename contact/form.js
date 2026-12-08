@@ -12,9 +12,6 @@
   var errorPanel = document.getElementById("error-panel");
   var successPanel = document.getElementById("success-panel");
   var successTitle = document.getElementById("success-title");
-  var successText = document.getElementById("success-text");
-  var successNote = document.getElementById("success-note");
-
   var fields = {
     name: { el: document.getElementById("name"), msg: "Please enter your name." },
     email: { el: document.getElementById("email"), msg: "Please enter your email address." },
@@ -109,20 +106,10 @@
     });
   }
 
-  function showSuccess(mode) {
+  function showSuccess() {
     form.hidden = true;
     errorPanel.hidden = true;
-    if (mode === "mailto") {
-      successTitle.textContent = "Your email app should now be open.";
-      successText.textContent = "Press send in your email app to deliver your message to " + fallback + ".";
-      var link = document.getElementById("success-mailto");
-      link.href = mailtoHref();
-      successNote.hidden = false;
-    } else {
-      successTitle.textContent = "Thank you. Your message was sent.";
-      successText.textContent = "We will read it and write back to you at " + val("email") + ".";
-      successNote.hidden = true;
-    }
+    successTitle.textContent = "Thank you. Your message was sent.";
     successPanel.hidden = false;
     successTitle.focus();
   }
@@ -145,18 +132,18 @@
     errorPanel.hidden = true;
     if (!validate()) return;
 
-    if (document.getElementById("website").value) { showSuccess(configured ? "sent" : "mailto"); return; }
+    if (document.getElementById("website").value) { showSuccess(); return; }
 
     if (!configured) {
       window.location.href = mailtoHref();
-      showSuccess("mailto");
+      showSuccess();
       return;
     }
 
     submitBtn.disabled = true;
     submitBtn.textContent = "Sending\u2026";
     send(payload()).then(function (data) {
-      if (data.ok) showSuccess("sent");
+      if (data.ok) showSuccess();
       else showError(data.error);
     }).catch(function () {
       showError();
