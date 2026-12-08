@@ -1,14 +1,13 @@
 /* Contact form delivery settings for plinymiller.com/contact/.
  *
- * endpoint: ""  -> email fallback. "Send message" opens the visitor's own
- *                  email app with a message addressed to fallbackEmail and the
- *                  chosen reason as the subject line. Nothing is sent by the site.
- * endpoint: URL -> the form POSTs the fields (as form-encoded data) to that URL
- *                  and shows the thank-you only when the request succeeds.
- *                  If the URL is on another domain, add it to connect-src in
- *                  the Content-Security-Policy meta tag in contact/index.html.
+ * endpoint: the Google Apps Script web app already used by the b-tuff.co
+ *           contact form. It emails each message to brian@b-tuff.co.
+ *           The form sends topic = "plinymiller.com: <reason>" and starts the
+ *           message with "Sent from the plinymiller.com contact page." so the
+ *           email shows which site it came from.
+ * endpoint: ""  -> email fallback only (opens the visitor's email app).
  */
 window.PM_CONTACT = {
-  endpoint: "",
-  fallbackEmail: "admin@b-tuff.co"
+  endpoint: "https://script.google.com/macros/s/AKfycbx2l4ChuEPdwFhrlbu6fGlAI8vh-P-rG4roOLt8NU1dy55s3O75d0J54cv1tmH1k3mcyw/exec",
+  fallbackEmail: "brian@b-tuff.co"
 };

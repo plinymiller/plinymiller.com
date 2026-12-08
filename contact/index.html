@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; object-src 'none'; base-uri 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://script.google.com https://script.googleusercontent.com; form-action 'self' https://script.google.com https://script.googleusercontent.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact us | Pliny Miller Design</title>
@@ -160,12 +160,12 @@
   <div class="contact">
     <div class="intro-col">
       <p class="lede" id="lede">Tell us what you need. Every project starts with a conversation, not a sales&nbsp;pitch.</p>
-      <p class="direct">Or email <a href="mailto:admin@b-tuff.co">admin@b-tuff.co</a></p>
+      <p class="direct">Or email <a href="mailto:brian@b-tuff.co">brian@b-tuff.co</a></p>
     </div>
     <div class="form-col">
       <div class="panel is-error" id="error-panel" role="alert" tabindex="-1" hidden>
         <h2>Your message did not go through.</h2>
-        <p>Please try again, or email us at <a href="mailto:admin@b-tuff.co">admin@b-tuff.co</a>.</p>
+        <p>Please try again, or <a id="error-mailto" href="mailto:brian@b-tuff.co">email us at brian@b-tuff.co</a>. The email opens with your message filled in.</p>
       </div>
       <form id="contact-form" method="post" action="/contact/" novalidate>
         <div class="hp" aria-hidden="true">
@@ -217,12 +217,12 @@
         </div>
       </form>
       <noscript>
-        <p>This form needs JavaScript. You can still email us at <a href="mailto:admin@b-tuff.co">admin@b-tuff.co</a>.</p>
+        <p>This form needs JavaScript. You can still email us at <a href="mailto:brian@b-tuff.co">brian@b-tuff.co</a>.</p>
       </noscript>
       <div class="panel" id="success-panel" role="status" hidden>
-        <h2 id="success-title" tabindex="-1">Thank you.</h2>
+        <h2 id="success-title" tabindex="-1">Thank you. Your message was sent.</h2>
         <p id="success-text"></p>
-        <p id="success-note" hidden>Didn&rsquo;t see it open? <a id="success-mailto" href="mailto:admin@b-tuff.co">Open the email again</a>, or write to <a href="mailto:admin@b-tuff.co">admin@b-tuff.co</a>.</p>
+        <p id="success-note" hidden>Didn&rsquo;t see it open? <a id="success-mailto" href="mailto:brian@b-tuff.co">Open the email again</a>, or write to <a href="mailto:brian@b-tuff.co">brian@b-tuff.co</a>.</p>
       </div>
     </div>
   </div>
