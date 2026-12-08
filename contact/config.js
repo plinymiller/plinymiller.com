@@ -7,6 +7,6 @@
  *           visitor's email app addressed to fallbackEmail instead.
  */
 window.PM_CONTACT = {
-  endpoint: "ENDPOINT",
+  endpoint: "https://script.google.com/macros/s/AKfycbzJS1V-UQyW83HlHaYliZ4lXDRKMKfD_ZMIgeQm_tQbX4qOu_aoJc15yzLTZwZAmkbs/exec",
   fallbackEmail: "brian@b-tuff.co"
 };
