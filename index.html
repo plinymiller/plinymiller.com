@@ -151,9 +151,10 @@
   }
   .pm-wire-back { stroke: #1A1712; stroke-width: 1.35px; opacity: 0.85; }
   .pm-wire-front { stroke: #3A3226; }
-  .pm-bulb { transform-box: fill-box; }
-  .pm-bulb-glass {
-    animation: pm-twinkle 2.8s ease-in-out infinite;
+  .pm-bulb {
+    transform-box: fill-box;
+    /* Each bulb carries its own animation-delay inline, so the strand twinkles out of sync. */
+    animation: pm-blink 1.4s ease-in-out infinite;
   }
   .pm-bulb-back .pm-bulb-glass { opacity: 0.78; }
   .pm-bulb-red  { filter: drop-shadow(0 0 3px rgba(226, 58, 58, 0.95)); }
@@ -161,9 +162,11 @@
   .pm-bulb-gold { filter: drop-shadow(0 0 3.2px rgba(240, 200, 74, 1)); }
   .pm-bulb-blue { filter: drop-shadow(0 0 3px rgba(74, 122, 224, 0.95)); }
   .pm-bulb-white{ filter: drop-shadow(0 0 3.4px rgba(255, 246, 216, 1)); }
-  @keyframes pm-twinkle {
-    0%, 100% { opacity: 0.8; }
-    45% { opacity: 1; }
+  /* Soft on/off: lit, ease down to a dim glow, ease back up. */
+  @keyframes pm-blink {
+    0%, 38% { opacity: 1; }
+    52%, 74% { opacity: 0.3; }
+    90%, 100% { opacity: 1; }
   }
   @media (max-width: 720px) {
     .pm-bulb-scale { transform: scale(1.35); transform-box: fill-box; transform-origin: 50% 0; }
@@ -172,7 +175,7 @@
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .pm-bulb-glass { animation: none; opacity: 1; }
+    .pm-bulb { animation: none; opacity: 1; }
   }
 </style>
 <link rel="stylesheet" href="/menu.css">
